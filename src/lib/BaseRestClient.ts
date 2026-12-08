@@ -249,8 +249,7 @@ export abstract class BaseRestClient {
   }
 
   protected async post<T>(path: string, body: unknown): Promise<T> {
-    // Keep caller/network/abort errors outside the Axios error conversion below,
-    // including errors from a custom fetcher that happen to be AxiosErrors.
+    // Await fetch outside the parsing catch so caller-supplied errors retain identity.
     let fetchResponse: AxiosResponse<T> | undefined;
     if (typeof this.options.customFetchFn === 'function') {
       const fetchFn = this.options.customFetchFn;

@@ -129,9 +129,9 @@ export interface RestClientOptions {
   testnet?: boolean;
   vaultAddress?: string;
   /**
-   * Optional fetch-compatible REST transport. Leave customFetchFn unset to use axios.
-   * Pass native fetch or a wrapper such as (url, init) => env.FETCHER.fetch(url, init).
-   * Axios-only settings (network options, adapters, agents, interceptors) are ignored,
+   * Set customFetchFn to use native fetch or a fetch-compatible wrapper instead of axios
+   * (e.g. a Workers fetcher adding an AbortSignal or cache: 'no-store'). Default: axios.
+   * Axios-only settings (networkOptions, adapters, agents, interceptors) are ignored,
    * except timeout, which uses AbortSignal.timeout() when available.
    */
   customFetchFn?: (
